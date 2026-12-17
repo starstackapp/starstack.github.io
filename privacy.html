@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy: *Stack</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo-word.svg" alt="*Stack" width="136" height="50"></a>
+  <nav aria-label="Main"><a href="what-is-stack.html">What is *Stack</a><a href="contact.html">Contact and support</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+</header>
+<main class="policy-wrap">
+<div class="policy" style="margin:0 auto">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#s0">The short version</a><a href="#s1">What stays with you</a><a href="#s2">Crash reports (optional)</a><a href="#s3">Usage stats</a><a href="#s4">Push alerts and the relay</a><a href="#s5">The companion</a><a href="#s6">Third parties</a><a href="#s7">Sharing and selling</a><a href="#s8">Keeping and deleting</a><a href="#s9">Your rights</a><a href="#s10">Security</a><a href="#s11">Age</a><a href="#s12">Changes</a><a href="#s13">Contact</a></nav>
+<div>
+<h1>Privacy policy</h1>
+<p class="notice"><b>Preview:</b> *Stack isn’t released yet. This policy will be finalised before launch.</p>
+<p>This policy covers the *Stack Android app, the optional *Stack companion and the *Stack push relay. *Stack is made by the StarStack developer, who you can reach at <a href="mailto:hello@starstack.dev">hello@starstack.dev</a>.</p>
+
+<div class="short" id="s0"><h2>The short version</h2><p>By default *Stack sends us nothing. Your server addresses, sign-ins, titles and history stay on your phone and go only to the servers you add. Crash reports are off until you turn them on. Push alerts are optional and end-to-end encrypted. No accounts, no ads, no trackers and no usage stats, and we never sell or share your data.</p></div>
+
+<h2 id="s1">What stays on your phone and your own servers</h2>
+<p>*Stack is a client for software you run yourself. It doesn’t host, index or provide any content.</p>
+<ul>
+<li><b>On your phone:</b> server addresses, services, sign-in tokens, keys and passwords (sealed with the Android Keystore and left out of backups), places, bookmarks, downloads, history, your Home layout and settings.</li>
+<li><b>Between your phone and your servers:</b> only what the job you asked for needs. It goes straight to the address you entered and never passes through us.</li>
+<li><b>Learning and “at home”:</b> worked out on the phone only, with no GPS, location permission or Wi-Fi name. You can reset what it has learned, or turn learning off, in Settings.</li>
+<li><b>Network scan:</b> runs only when you ask, and the results stay on your phone.</li>
+<li><b>Plain http:</b> allowed only to home-network addresses, after a warning you accept, and at your own risk. Everything else uses https.</li>
+</ul>
+
+<h2 id="s2">Crash reports (optional, off by default)</h2>
+<p>Crash reports are sent only if you turn them on in Settings, or if you send a single report from the bug-report screen. A report holds the error trace, the app version, the Android version, the device model and the time. Addresses, tokens, titles and user names are removed before sending. Each report gets a report ID that the app shows you.</p>
+<p>We use them only to find and fix bugs, with your consent, which you can withdraw at any time. They go over https to a small service run by the StarStack developer, and they’re kept for 90 days. There’s no crash SDK that collects automatically.</p>
+
+<h2 id="s3">Usage stats</h2>
+<p>*Stack doesn’t collect usage stats. If optional stats are ever added, they’ll be off by default, the app will show exactly what would be sent, and this policy will be updated before the app asks you.</p>
+
+<h2 id="s4">Push alerts and the relay (optional)</h2>
+<p>This applies only if you use the optional companion’s push alerts. Your companion encrypts each alert end to end and pads it to a fixed size, so only your phone can read it. It travels through a small StarStack relay, hosted on Cloudflare, and Google’s push service (FCM), which wakes your phone.</p>
+<table>
+<tr><th>Party</th><th>Can see</th></tr>
+<tr><td>The StarStack relay (in memory, while it handles a message)</td><td>your phone’s push token, your companion’s ID and the app’s install ID</td></tr>
+<tr><td>Cloudflare</td><td>your home’s public IP address (when the companion sends) and your phone’s public IP address (when it registers)</td></tr>
+<tr><td>Google</td><td>your phone’s push token</td></tr>
+<tr><td>All three</td><td>that a message was sent, when, its size (512 or 1,024 bytes) and how often</td></tr>
+</table>
+<p><b>None of them ever sees what an alert says.</b> The relay keeps no message and no push token, only short-lived records: a request ID and its answer for 10 minutes, and daily counters kept as one-way hashes. Cloudflare and Google act as our service providers.</p>
+<p>If you’d rather not use any of that, there’s an always-on private connection straight to your companion. It uses no relay, no Cloudflare and no Google, and it also works on phones without Google services. You can also use your own ntfy server.</p>
+
+<h2 id="s5">The companion</h2>
+<p>The companion is an optional, open-source container (AGPL-3.0) that runs on your own homelab. Its data stays with you, and its secrets are encrypted. It has no telemetry, and connects only to your services, plus the relay if you turn push on. You’re responsible for the data in it, including for the people you invite.</p>
+
+<h2 id="s6">Third parties</h2>
+<ul>
+<li>The services you connect have their own privacy terms. Where a service signs you in through its own website, that happens on its site.</li>
+<li>Some services give the app artwork links on public sites, such as poster images on TMDB. Your phone fetches them directly, and that site sees your IP address.</li>
+<li>Google Play handles installs and updates under Google’s own policy.</li>
+<li>We use no advertising or analytics SDKs.</li>
+</ul>
+
+<h2 id="s7">Sharing and selling</h2>
+<p>We don’t sell personal information, or share it for advertising (as the CCPA/CPRA defines those). Data goes only to the service providers named above, and only for features you turned on, unless the law requires otherwise.</p>
+
+<h2 id="s8">Keeping and deleting your data</h2>
+<table>
+<tr><th>Data</th><th>Kept</th><th>To delete</th></tr>
+<tr><td>On your phone</td><td>until you delete it</td><td>remove the server or account, clear the app’s data, or uninstall</td></tr>
+<tr><td>Crash reports</td><td>90 days</td><td>email us the report ID</td></tr>
+<tr><td>Relay</td><td>10 minutes to one day</td><td>turn push off</td></tr>
+<tr><td>Emails to us</td><td>12 months</td><td>ask us</td></tr>
+<tr><td>The companion</td><td>on your own server</td><td>remove it there</td></tr>
+</table>
+<p>There’s no StarStack account to delete. All the steps are on <a href="delete-data.html">Delete your data</a>.</p>
+
+<h2 id="s9">Your rights</h2>
+<p>Wherever you live, you can ask to access, correct, delete or export your data, to object to or restrict its use, or to withdraw consent. Email <a href="mailto:hello@starstack.dev">hello@starstack.dev</a>. We reply within one month, or within 45 days for California requests. In the EU, EEA and UK, you can also complain to your data protection authority. California residents won’t be treated differently for using their rights. Cloudflare and Google may process relay data outside your country, including in the US, under their data processing terms.</p>
+
+<h2 id="s10">Security</h2>
+<p>Secrets on the phone are sealed by the Android Keystore. Push alerts are end-to-end encrypted. Anything sent to us uses https. The companion encrypts its secrets at rest. If a breach ever affected data we hold, we would act and notify as the law requires.</p>
+
+<h2 id="s11">Age</h2>
+<p>*Stack is for people 16 and over. We don’t knowingly collect data from anyone under 16. If you believe we have, email us and we’ll delete it.</p>
+
+<h2 id="s12">Changes</h2>
+<p>We’ll date every change here. If a change affects what’s collected, the app will tell you and ask again before sending anything new.</p>
+
+<h2 id="s13">Contact</h2>
+<p><a href="mailto:hello@starstack.dev">hello@starstack.dev</a></p>
+</div>
+</div>
+</main>
+<footer>
+  <div class="fm"><img src="mark.svg" alt=""><p>*Stack is in development.</p></div>
+  <p><a href="privacy.html">Privacy</a> · <a href="delete-data.html">Delete your data</a> · <a href="contact.html">Contact</a> · <a href="mailto:hello@starstack.dev">hello@starstack.dev</a></p>
+</footer>
+</body>
+</html>
