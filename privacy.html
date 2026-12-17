@@ -42,7 +42,7 @@
 <p>*Stack doesn’t collect usage stats. If optional stats are ever added, they’ll be off by default, the app will show exactly what would be sent, and this policy will be updated before the app asks you.</p>
 
 <h2 id="s4">Push alerts and the relay (optional)</h2>
-<p>This applies only if you use the optional companion’s push alerts. Your companion encrypts each alert end to end and pads it to a fixed size, so only your phone can read it. It travels through a small StarStack relay, hosted on Cloudflare, and Google’s push service (FCM), which wakes your phone.</p>
+<p>This applies only if you use the optional companion’s push alerts. Your companion encrypts each alert end to end, so only your phone can read it, and pads it to one of two fixed sizes (512 or 1,024 bytes). It travels through a small StarStack relay, hosted on Cloudflare, and Google’s push service (FCM), which wakes your phone.</p>
 <table>
 <tr><th>Party</th><th>Can see</th></tr>
 <tr><td>The StarStack relay (in memory, while it handles a message)</td><td>your phone’s push token, your companion’s ID and the app’s install ID</td></tr>
@@ -51,7 +51,7 @@
 <tr><td>All three</td><td>that a message was sent, when, its size (512 or 1,024 bytes) and how often</td></tr>
 </table>
 <p><b>None of them ever sees what an alert says.</b> The relay keeps no message and no push token, only short-lived records: a request ID and its answer for 10 minutes, and daily counters kept as one-way hashes. Cloudflare and Google act as our service providers.</p>
-<p>If you’d rather not use any of that, there’s an always-on private connection straight to your companion. It uses no relay, no Cloudflare and no Google, and it also works on phones without Google services. You can also use your own ntfy server.</p>
+<p>If you’d rather not use any of that, there’s an always-on private connection straight to your companion. It uses no relay, no Cloudflare and no Google, and it also works on phones without Google services.</p>
 
 <h2 id="s5">The companion</h2>
 <p>The companion is an optional, open-source container (AGPL-3.0) that runs on your own homelab. Its data stays with you, and its secrets are encrypted. It has no telemetry, and connects only to your services, plus the relay if you turn push on. You’re responsible for the data in it, including for the people you invite.</p>
